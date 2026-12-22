@@ -42,7 +42,7 @@ def terminal():
         ('out', 'Des applis qui tiennent le terrain : réseau qui coupe,'),
         ('out', 'téléphones modestes, paiement par mobile money.'),
         ('cmd', 'ls projets/'),
-        ('dir', 'Kitty/  Estory/  Zunga/  Jimky/  Mangaka/  Osselet/  Rice/'),
+        ('dir', 'Kitty/  Kimy/  Estory/  Zunga/  Jimky/  Mangaka/  Osselet/  Rice/'),
         ('cmd', 'cat setup.txt'),
         ('out', 'CachyOS · Hyprland · widgets QML maison (Quickshell)'),
         ('cmd', 'cat stack.txt'),

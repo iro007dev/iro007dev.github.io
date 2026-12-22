@@ -169,7 +169,10 @@ def carte(nom, fichier, tag, accent, lueur1, lueur2, lignes, puces, tel=True):
 (out / 'osselet.svg').write_text(carte('Osselet', 'osselet', '06 · ANIMATION 2D', '#ffb35c', '#ff8a00', '#e86a92',
     ['Anime. Dessine. Exporte.', 'Des personnages à os qu’on plie à la souris,', 'de l’image par image par-dessus, et un', 'export vidéo fait sur l’appareil.'],
     ['React', 'TypeScript', 'Canvas 2D', 'WebCodecs']), encoding='utf-8')
-(out / 'rice.svg').write_text(carte('Mon bureau', 'rice', '07 · RICE LINUX · HYPRLAND', '#f28cbf', '#e0559b', '#6d4bd8',
+(out / 'kimy.svg').write_text(carte('Kimy', 'kimy', '07 · PLACE DE MARCHÉ', '#7fe0b4', '#2fbf87', '#f2b631',
+    ['Tout Goma, dans votre poche.', 'Produits, services et locations. Le vendeur', "n'est payé qu'après le scan du QR code", 'du client. Kimy, l’assistante, vous prévient.'],
+    ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Web Push']), encoding='utf-8')
+(out / 'rice.svg').write_text(carte('Mon bureau', 'rice', '08 · RICE LINUX · HYPRLAND', '#f28cbf', '#e0559b', '#6d4bd8',
     ['Mon bureau, codé à la main.', 'Widgets QML : météo, tâches, paroles,', "agenda, système, GitHub. Couleurs du fond", "d'écran, texte lisible sur 151 fonds."],
     ['Hyprland', 'Quickshell', 'QML', 'Lua', 'Python'], tel=False), encoding='utf-8')
 
