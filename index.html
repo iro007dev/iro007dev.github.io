@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iro007 · Goma, RDC · Travaille à distance (Kitty, Kimy, Estory, Zunga, Osselet, APOCALIPS)</title>
-<meta name="description" content="Iro007, basé à Goma (RDC). Travaille à distance. Portfolio : Kitty, une messagerie avec appels vidéo, statuts et groupes, Kimy, une place de marché pour Goma avec paiement Mobile Money protégé jusqu'à la remise, Estory, une plateforme pour lire et publier mangas, webtoons, BD africaines et romans, avec notifications et appli Android, et Zunga, pour gérer une tontine sans disputes (code source ouvert). Jimky, mon assistant IA personnel dans le terminal. Osselet, un studio d'animation 2D (os et image par image) dans le navigateur. APOCALIPS, un jeu de plateforme 2D gratuit sur PC et Android. Et mon bureau Linux (Hyprland), codé à la main. React, Flutter, Supabase.">
+<title>Iro007 · Goma, RDC · Travaille à distance (Kitty, Kimy, Estory, Zunga, Osselet, APOCALIPS, Tokimy)</title>
+<meta name="description" content="Iro007, basé à Goma (RDC). Travaille à distance. Portfolio : Kitty, une messagerie avec appels vidéo, statuts et groupes, Kimy, une place de marché pour Goma avec paiement Mobile Money protégé jusqu'à la remise, Estory, une plateforme pour lire et publier mangas, webtoons, BD africaines et romans, avec notifications et appli Android, et Zunga, pour gérer une tontine sans disputes (code source ouvert). Jimky, mon assistant IA personnel dans le terminal. Osselet, un studio d'animation 2D (os et image par image) dans le navigateur. APOCALIPS, un jeu de plateforme 2D gratuit sur PC et Android. Tokimy, des horloges et widgets libres pour les bureaux Hyprland. Et mon bureau Linux (Hyprland), codé à la main. React, Flutter, Supabase.">
 <meta name="author" content="Iro007">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://elvisali029-boop.github.io/">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Iro007">
 <meta property="og:url" content="https://elvisali029-boop.github.io/">
 <meta property="og:title" content="Iro007 · Goma, RDC · Travaille à distance">
-<meta property="og:description" content="Kitty, une messagerie complète, Kimy, une place de marché pour Goma avec paiement protégé, Estory, pour lire et publier mangas, webtoons et romans, Zunga, pour les tontines, Jimky, mon assistant IA, Osselet, pour animer en 2D, APOCALIPS, mon jeu vidéo, et mon bureau Linux codé à la main.">
+<meta property="og:description" content="Kitty, une messagerie complète, Kimy, une place de marché pour Goma avec paiement protégé, Estory, pour lire et publier mangas, webtoons et romans, Zunga, pour les tontines, Jimky, mon assistant IA, Osselet, pour animer en 2D, APOCALIPS, mon jeu vidéo, Tokimy, des widgets libres pour Linux, et mon bureau Linux codé à la main.">
 <meta property="og:image" content="https://elvisali029-boop.github.io/images/partage.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,7 @@
     { "@type": "WebApplication", "name": "Kimy", "url": "https://kimy-vitrine.vercel.app", "applicationCategory": "ShoppingApplication", "description": "Place de marché de Goma : produits, services et locations auprès de boutiques vérifiées, paiement Mobile Money retenu jusqu'à la remise par QR code, livreurs des boutiques, notifications push portées par Kimy, l'assistante animée.", "author": { "@type": "Person", "name": "Iro007" } },
     { "@type": "WebApplication", "name": "Osselet", "url": "https://osselet.vercel.app", "applicationCategory": "MultimediaApplication", "description": "Studio d'animation 2D dans le navigateur : personnages à os avec cinématique inverse, image par image avec calques et pelure d'oignon, export MP4 et GIF sur l'appareil.", "author": { "@type": "Person", "name": "Iro007" } },
     { "@type": "VideoGame", "name": "APOCALIPS", "url": "https://apocalips.vercel.app", "applicationCategory": "GameApplication", "genre": "Plateforme, action", "gamePlatform": ["Android", "Windows", "macOS", "Linux", "Navigateur"], "inLanguage": "fr", "description": "Jeu de plateforme et de tir 2D post-apocalyptique, gratuit et hors ligne : 6 niveaux, 7 cinématiques, 4 difficultés.", "author": { "@type": "Person", "name": "Iro007" } },
+    { "@type": "SoftwareApplication", "name": "Tokimy", "url": "https://github.com/elvisali029-boop/tokimy", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Linux", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "description": "Horloges et widgets de bureau pour Hyprland, avec effet de profondeur : le sujet du fond d'écran passe devant l'heure. Éditeur à la souris, brouillons, galerie de thèmes. Logiciel libre.", "author": [{ "@type": "Person", "name": "Iro007" }, { "@type": "Person", "name": "atheon006" }] },
     { "@type": "SoftwareApplication", "name": "Jimky", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux", "description": "Assistant IA personnel dans le terminal, spécialisé en informatique : vérifie dans la documentation, teste son code, agit sur le PC seulement avec accord.", "author": { "@type": "Person", "name": "Iro007" } }
   ]
 }
@@ -55,7 +56,7 @@
   :root {
     --bg: #0b0b12; --card: #151522; --line: rgba(255,255,255,.08);
     --text: #f4f4f7; --muted: #9a9ab0; --orange: #f26b3a; --gold: #e9a91b; --plum: #7a2a63;
-    --navy: #14213d; --apoca: #f5a842; --apoca2: #a33a1c; --teal: #2dd4bf; --blue: #3b82f6; --kitty: #5b82dd; --kitty2: #9b5de5; --estory: #ff7148; --estory2: #8a3fb0; --zunga: #c4e04a; --zunga2: #0f3d2e; --rice: #e0559b; --rice2: #6d4bd8; --jimky: #38bdf8; --jimky2: #1e3a8a; --mangaka: #ff4d6d; --mangaka2: #16213e; --osselet: #ff8a00; --osselet2: #e86a92; --kimy: #2fbf87; --kimy2: #f2b631;
+    --navy: #14213d; --apoca: #f5a842; --apoca2: #a33a1c; --tokimy: #ff9478; --tokimy2: #5a4a94; --teal: #2dd4bf; --blue: #3b82f6; --kitty: #5b82dd; --kitty2: #9b5de5; --estory: #ff7148; --estory2: #8a3fb0; --zunga: #c4e04a; --zunga2: #0f3d2e; --rice: #e0559b; --rice2: #6d4bd8; --jimky: #38bdf8; --jimky2: #1e3a8a; --mangaka: #ff4d6d; --mangaka2: #16213e; --osselet: #ff8a00; --osselet2: #e86a92; --kimy: #2fbf87; --kimy2: #f2b631;
     --ease: cubic-bezier(.16,1,.3,1); --shu: #d64545; --washi: #f3ede2; --mincho: 'Shippori Mincho', 'Noto Serif JP', serif;
   }
   * { box-sizing: border-box; }
@@ -205,6 +206,8 @@
   .infos h3 { font-size: clamp(40px, 5vw, 60px); letter-spacing: -.04em; margin: 14px 0 10px; line-height: 1; }
   .apocalips { --accent: var(--apoca); } .apocalips .tag { background: rgba(245,168,66,.13); color: #ffc877; }
   .apocalips .lueur { background: linear-gradient(135deg, var(--apoca), var(--apoca2)); }
+  .tokimy { --accent: var(--tokimy); } .tokimy .tag { background: rgba(255,148,120,.13); color: #ffb39e; }
+  .tokimy .lueur { background: linear-gradient(135deg, var(--tokimy), var(--tokimy2)); }
   .infos > p { color: var(--muted); margin: 0 0 22px; font-size: 17px; }
   .points { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; }
   .points li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
@@ -386,7 +389,7 @@
     <span class="kanji" aria-hidden="true">作品</span>
     <div class="wrap">
       <div class="surtitre apparait"><span class="num">一</span>Projets phares</div>
-      <h2 class="titre apparait" style="--d:.08s">Une messagerie, une place de marché,<br>une plateforme de lecture, des tontines,<br>un studio d'animation, un jeu vidéo<br>et mon propre assistant IA.</h2>
+      <h2 class="titre apparait" style="--d:.08s">Une messagerie, une place de marché,<br>une plateforme de lecture, des tontines,<br>un studio d'animation, un jeu vidéo,<br>des widgets pour Linux<br>et mon propre assistant IA.</h2>
 
       <article class="projet kitty inverse">
         <div class="scene apparait">
@@ -635,6 +638,36 @@
           <p class="note">Personnages et effets : CraftPix.net. Décors, musiques et bruitages créés pour le jeu. Code source privé.</p>
         </div>
       </article>
+
+      <article class="projet tokimy inverse" id="tokimy">
+        <div class="scene apparait">
+          <div class="lueur"></div>
+          <div class="inclinable">
+            <div class="ecran"><div class="barre"><i></i><i></i><i></i><span class="fenetre">Tokimy</span></div>
+              <img src="images/tokimy-ordi.webp" alt="Un bureau avec Tokimy : l'horloge passe derrière le sommet d'une montagne, avec la météo et l'état du système" width="1440" height="810" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="infos">
+          <span class="tag apparait">09 · Logiciel libre · Linux</span>
+          <h3 class="apparait" style="--d:.05s">Tokimy</h3>
+          <p class="apparait" style="--d:.1s">Des horloges et des widgets pour les bureaux Hyprland. Le sujet du fond d'écran passe devant l'heure, comme sur l'écran verrouillé d'un téléphone, et tout se règle à la souris. Un projet communautaire, mené avec <a href="https://github.com/atheon006" style="color:var(--accent);text-decoration:underline">atheon006</a>.</p>
+          <ul class="points apparait" style="--d:.15s">
+            <li>Couleurs tirées du fond d'écran et ajustées pour rester lisibles</li>
+            <li>Musique avec paroles, météo, agenda, GitHub, sorties d'anime</li>
+            <li>Brouillons : rien ne change sur le bureau sans l'accord de l'utilisateur</li>
+            <li>Galerie de thèmes à partager, conky et widgets QML personnels acceptés</li>
+          </ul>
+          <div class="chiffres apparait" style="--d:.2s">
+            <div><b data-compte="8">8</b><span>horloges</span></div>
+            <div><b data-compte="6">6</b><span>widgets</span></div>
+            <div><b data-compte="9">9</b><span>thèmes</span></div>
+          </div>
+          <div class="puces apparait" style="--d:.25s"><span>Quickshell</span><span>QML</span><span>Python</span><span>Hyprland</span><span>GPL-3.0</span></div>
+          <a class="btn plein apparait" style="--d:.3s" href="https://github.com/elvisali029-boop/tokimy">Voir Tokimy sur GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="note">Code source ouvert, interface en anglais et en français. Contributions bienvenues.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -653,7 +686,7 @@
           </div>
         </div>
         <div class="infos">
-          <span class="tag apparait">09 · Rice · CachyOS + Hyprland</span>
+          <span class="tag apparait">10 · Rice · CachyOS + Hyprland</span>
           <h3 class="apparait" style="--d:.05s">Mon bureau</h3>
           <p class="apparait" style="--d:.1s">Un bureau Linux que j'ai personnalisé et programmé moi-même : des widgets posés sur le fond d'écran, qui prennent ses couleurs et restent lisibles quelle que soit l'image.</p>
           <ul class="points apparait" style="--d:.15s">
@@ -745,7 +778,7 @@
   });
 
   // Texte qui s'écrit
-  const mots = ['des outils du quotidien.', 'des messageries.', 'des plateformes de lecture.', 'des tontines sans disputes.', 'une place de marché pour Goma.', 'un jeu vidéo.', 'des applis mobiles.', 'mon propre bureau Linux.', 'pour Goma.'];
+  const mots = ['des outils du quotidien.', 'des messageries.', 'des plateformes de lecture.', 'des tontines sans disputes.', 'une place de marché pour Goma.', 'un jeu vidéo.', 'des widgets pour Linux.', 'des applis mobiles.', 'mon propre bureau Linux.', 'pour Goma.'];
   const cible = document.getElementById('tape');
   if (calme) cible.textContent = mots[0];
   else {
