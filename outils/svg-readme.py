@@ -90,7 +90,7 @@ banniere = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360"
 (out / 'banniere.svg').write_text(banniere, encoding='utf-8')
 
 # 2. Cartes projet
-def carte(nom, fichier, tag, accent, lueur1, lueur2, lignes, puces, tel=True):
+def carte(nom, fichier, tag, accent, lueur1, lueur2, lignes, puces, tel=True, ecran=None):
     texte = ''.join(f'<text class="txt" x="56" y="{232 + 30*i}">{l}</text>' for i, l in enumerate(lignes))
     x, chips = 56, ''
     for p in puces:
@@ -143,7 +143,7 @@ def carte(nom, fichier, tag, accent, lueur1, lueur2, lignes, puces, tel=True):
     <g class="ordi">
       <rect x="620" y="70" width="480" height="326" rx="12" fill="#1c1c28"/>
       <circle cx="638" cy="83" r="5" fill="#ff5f57"/><circle cx="654" cy="83" r="5" fill="#febc2e"/><circle cx="670" cy="83" r="5" fill="#28c840"/>
-      <image href="{img(fichier + '-ordi.webp')}" x="620" y="96" width="480" height="300" preserveAspectRatio="xMidYMin slice" clip-path="url(#ecran)"/>
+      <image href="{img(ecran or fichier + '-ordi.webp')}" x="620" y="96" width="480" height="300" preserveAspectRatio="xMidYMin slice" clip-path="url(#ecran)"/>
       <g clip-path="url(#ecran)"><rect class="reflet" x="620" y="70" width="160" height="326" fill="url(#r)"/></g>
     </g>
     {telephone}
@@ -170,9 +170,15 @@ def carte(nom, fichier, tag, accent, lueur1, lueur2, lignes, puces, tel=True):
     ['Anime. Dessine. Exporte.', 'Des personnages à os qu’on plie à la souris,', 'de l’image par image par-dessus, et un', 'export vidéo fait sur l’appareil.'],
     ['React', 'TypeScript', 'Canvas 2D', 'WebCodecs']), encoding='utf-8')
 (out / 'kimy.svg').write_text(carte('Kimy', 'kimy', '07 · PLACE DE MARCHÉ', '#7fe0b4', '#2fbf87', '#f2b631',
-    ['Tout Goma, dans votre poche.', 'Produits, services et locations. Le vendeur', "n'est payé qu'après le scan du QR code", 'du client. Kimy, l’assistante, vous prévient.'],
+    ['Tout, tout près de vous.', 'Produits, services et locations. L’argent', 'attend la remise du colis. Kimy, l’assistante,', 'discute, cherche et suit vos commandes.'],
     ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Web Push']), encoding='utf-8')
-(out / 'rice.svg').write_text(carte('Mon bureau', 'rice', '08 · RICE LINUX · HYPRLAND', '#f28cbf', '#e0559b', '#6d4bd8',
+(out / 'apocalips.svg').write_text(carte('APOCALIPS', 'apocalips', '08 · JEU VIDÉO', '#ffc978', '#f5a842', '#a33a1c',
+    ['An 2087. Le dernier soldat.', 'Plateforme et tir en 2D : 6 niveaux,', 'des cinématiques, 4 difficultés. Gratuit,', 'en français, jouable sans internet.'],
+    ['Godot 4', 'GDScript', 'Android', 'WebAssembly'], ecran='apocalips-film.webp'), encoding='utf-8')
+(out / 'tokimy.svg').write_text(carte('Tokimy', 'tokimy', '09 · LOGICIEL LIBRE · LINUX', '#ffb39e', '#ff9478', '#5a4a94',
+    ['L’heure passe derrière le décor.', 'Horloges et widgets pour Hyprland, réglés', 'à la souris, aux couleurs du fond d’écran.', 'Projet communautaire avec atheon006.'],
+    ['Quickshell', 'QML', 'Python', 'GPL-3.0'], tel=False), encoding='utf-8')
+(out / 'rice.svg').write_text(carte('Mon bureau', 'rice', '10 · RICE LINUX · HYPRLAND', '#f28cbf', '#e0559b', '#6d4bd8',
     ['Mon bureau, codé à la main.', 'Widgets QML : météo, tâches, paroles,', "agenda, système, GitHub. Couleurs du fond", "d'écran, texte lisible sur 151 fonds."],
     ['Hyprland', 'Quickshell', 'QML', 'Lua', 'Python'], tel=False), encoding='utf-8')
 
