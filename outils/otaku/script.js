@@ -178,7 +178,7 @@
     cat: a => { const p = trouve(a); p ? ecrit(p.resume) : ecrit(a ? `cat: ${a} : aucun chapitre de ce nom. Tape ls.` : 'cat: indique un projet, par exemple cat kitty', 'err'); },
     open: a => { const p = trouve(a); if (!p) return ecrit(a ? `open: ${a} : aucun chapitre de ce nom. Tape ls.` : 'open: indique un projet, par exemple open kitty', 'err'); ecrit(`Ouverture de ${p.nom}…`); champ.blur(); va(p.noeud); },
     whoami: () => ecrit('Iro007, développeur web et mobile à Goma (RDC). Travaille à distance.\nFlutter, React, Supabase. Bureau : CachyOS + Hyprland.'),
-    contact: () => ecrit('elvisali029@gmail.com\nDiscord : iro0070882\ngithub.com/elvisali029-boop'),
+    contact: () => ecrit('elvisali029@gmail.com\nDiscord : iro0070882\ngithub.com/iro007dev'),
     theme: () => ecrit(theme() ? 'Mode nuit.' : 'Mode jour.'),
     boum: () => { rejoue($('.terminal'), 'secoue'); eclats(innerWidth / 2, innerHeight / 2, 24); ecrit('BOUM ! Rien de cassé, promis.'); },
     super: () => ecrit(superMode() ? 'Mode super activé.' : 'Retour au calme.'),
