@@ -126,7 +126,7 @@
     if (i >= 0) scrollBy({ top: hauts[i], behavior: calme ? 'auto' : 'smooth' });
   });
 
-  // ─── Jeu : attraper les 10 bruits ───
+  // ─── Jeu : attraper les 11 bruits ───
   const eclats = (x, y, n = 14) => {
     if (calme) return;
     const tons = ['#efcb45', '#cf3a32', '#e9e8e4', '#7f8bb0'];
@@ -154,7 +154,7 @@
     b.classList.add('pris');
     const n = $$('.sfx.pris').length; score.textContent = `${n}/${bruits.length} bruits`;
     if (n === 1) annonce(`Premier bruit attrapé ! Il en reste ${bruits.length - 1}, un par chapitre.`);
-    if (n === bruits.length) { if (!document.documentElement.classList.contains('super')) superMode(); annonce('Les 10 bruits ! Mode super débloqué : remonte voir la couverture.'); }
+    if (n === bruits.length) { if (!document.documentElement.classList.contains('super')) superMode(); annonce('Les 11 bruits ! Mode super débloqué : remonte voir la couverture.'); }
   }));
   // Clic sur la photo : un cri de BD au hasard
   const cris = ['POW !', 'BAM !', 'WOUSH !', 'HÉ HÉ !', 'ÇA CHATOUILLE !', 'ENCORE !']; let cri = 0;

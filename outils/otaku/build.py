@@ -1,6 +1,6 @@
 import re,random,json,html,subprocess
 D='/home/elvis/Projets/portfolio-otaku/'; B=D+'outils/otaku/'
-src=subprocess.check_output(['git','-C',D,'show','363aa60:index.html'],text=True)
+src=subprocess.check_output(['git','-C',D,'show','363aa60:index.html'],text=True).replace('elvisali029-boop','iro007dev')
 random.seed(7)
 # lignes de force irrégulières
 st=[];a=0
@@ -167,7 +167,22 @@ head+='''<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&fa
 </script>
 '''
 tail=src[src.index('  <!-- Statistiques visiteurs'):]
-open(D+'index.html','w').write(head+'<style>\n'+css+'</style>\n</head>\n'+body+'\n'+tail)
+page=head+'<style>\n'+css+'</style>\n</head>\n'+body+'\n'+tail
+# Tomiko (ch. 11) : ajoutée après le nouveau design, donc absente de 363aa60. Sa planche : tomiko-planche.html
+def met(avant,apres):
+    global page
+    assert page.count(avant)==1,(page.count(avant),avant); page=page.replace(avant,apres)
+MOT='COUCOU !'
+sfx=f'<button type="button" class="sfx" aria-label="Attraper le bruit : {MOT}">'+''.join('&nbsp;' if l==' ' else f'<i style="--i:{i}" aria-hidden="true">{l}</i>' for i,l in enumerate(MOT))+'</button>'
+i=page.index('</article>',page.index('id="mon-bureau"'))+len('</article>\n')
+page=page[:i]+re.sub(r' (?=[:;?!»])|(?<=«) ','\u00a0',open(B+'tomiko.html').read()).replace('SFX',sfx)+page[i:]
+i=page.index('</li>',page.index('<li><a class="rice"'))+len('</li>\n')
+page=page[:i]+'        <li><a class="tomiko" href="#tomiko" data-vue="images/tomiko-ordi.webp"><span class="n" aria-hidden="true">Ch. 11</span><b>Tomiko</b><span class="genre">Mascotte · IA · Linux</span></a></li>\n'+page[i:]
+met('Clique sur les 10 pour','Clique sur les 11 pour')
+met('0/10 bruits','0/11 bruits')
+met('Et mon bureau Linux (Hyprland), codé à la main.','Mon bureau Linux (Hyprland), codé à la main. Et Tomiko, la mascotte qui y vit.')
+met('et mon bureau Linux codé à la main.">','mon bureau Linux codé à la main, et Tomiko, sa mascotte.">')
+open(D+'index.html','w').write(page)
 # contrôle : aucun mot des projets perdu
 txt=lambda s:set(re.findall(r'\w+',html.unescape(re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',s,flags=re.S))))
 print('mots absents :',sorted(txt(src)-txt(open(D+'index.html').read())))

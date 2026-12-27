@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iro007 · Développeur à Goma, portfolio</title>
-<meta name="description" content="Iro007, basé à Goma (RDC). Travaille à distance. Portfolio : Kitty, une messagerie avec appels vidéo, statuts et groupes, Kimy, une place de marché avec une assistante intelligente et un paiement Mobile Money protégé jusqu'à la remise, Estory, une plateforme pour lire et publier mangas, webtoons, BD africaines et romans, avec notifications et appli Android, et Zunga, pour gérer une tontine sans disputes (code source ouvert). Jimky, mon assistant IA personnel dans le terminal. Osselet, un studio d'animation 2D (os et image par image) dans le navigateur. APOCALIPS, un jeu de plateforme 2D gratuit sur PC et Android. Tokimy, des horloges et widgets libres pour les bureaux Hyprland. Et mon bureau Linux (Hyprland), codé à la main. React, Flutter, Supabase.">
+<meta name="description" content="Iro007, basé à Goma (RDC). Travaille à distance. Portfolio : Kitty, une messagerie avec appels vidéo, statuts et groupes, Kimy, une place de marché avec une assistante intelligente et un paiement Mobile Money protégé jusqu'à la remise, Estory, une plateforme pour lire et publier mangas, webtoons, BD africaines et romans, avec notifications et appli Android, et Zunga, pour gérer une tontine sans disputes (code source ouvert). Jimky, mon assistant IA personnel dans le terminal. Osselet, un studio d'animation 2D (os et image par image) dans le navigateur. APOCALIPS, un jeu de plateforme 2D gratuit sur PC et Android. Tokimy, des horloges et widgets libres pour les bureaux Hyprland. Mon bureau Linux (Hyprland), codé à la main. Et Tomiko, la mascotte qui y vit. React, Flutter, Supabase.">
 <meta name="author" content="Iro007">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://iro007dev.github.io/">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Iro007">
 <meta property="og:url" content="https://iro007dev.github.io/">
 <meta property="og:title" content="Iro007 · Développeur à Goma, portfolio">
-<meta property="og:description" content="Kitty, une messagerie complète, Kimy, une place de marché avec assistante et paiement protégé, Estory, pour lire et publier mangas, webtoons et romans, Zunga, pour les tontines, Jimky, mon assistant IA, Osselet, pour animer en 2D, APOCALIPS, mon jeu vidéo, Tokimy, des widgets libres pour Linux, et mon bureau Linux codé à la main.">
+<meta property="og:description" content="Kitty, une messagerie complète, Kimy, une place de marché avec assistante et paiement protégé, Estory, pour lire et publier mangas, webtoons et romans, Zunga, pour les tontines, Jimky, mon assistant IA, Osselet, pour animer en 2D, APOCALIPS, mon jeu vidéo, Tokimy, des widgets libres pour Linux, mon bureau Linux codé à la main, et Tomiko, sa mascotte.">
 <meta property="og:image" content="https://iro007dev.github.io/images/partage.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,7 +65,7 @@
   }
   html.nuit { --papier: #1a1922; --page: #0e0d13; --gris: #aeadbc; --trait: #f3f3f6; --trame: rgba(243,243,246,.13); color-scheme: dark; }
   .kitty { --accent: #7b9cf0; } .estory { --accent: #ff7f5a; } .zunga { --accent: #c4e04a; } .jimky { --accent: #4cc4fa; } .mangaka { --accent: #ff6680; }
-  .osselet { --accent: #ff9a26; } .kimy { --accent: #3fce96; } .apocalips { --accent: #f5a842; } .tokimy { --accent: #ff9478; } .rice { --accent: #ee73b0; }
+  .osselet { --accent: #ff9a26; } .kimy { --accent: #3fce96; } .apocalips { --accent: #f5a842; } .tokimy { --accent: #ff9478; } .rice { --accent: #ee73b0; } .tomiko { --accent: #b7a0f6; }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; }
@@ -234,7 +234,7 @@
 
   /* Chaque bruit bouge à sa façon quand on clique dessus */
   .sfx.joue i { animation: var(--jeu, saute) .6s var(--vif) calc(var(--i) * .05s) !important; }
-  .kitty .sfx { --jeu: miaule; } .zunga .sfx, .tokimy .sfx { --jeu: balance; } .estory .sfx { --jeu: tournepage; } .apocalips .sfx { --jeu: explose; } .rice .sfx { --jeu: explose; } .jimky .sfx, .mangaka .sfx { --jeu: tape; }
+  .kitty .sfx { --jeu: miaule; } .zunga .sfx, .tokimy .sfx, .tomiko .sfx { --jeu: balance; } .estory .sfx { --jeu: tournepage; } .apocalips .sfx { --jeu: explose; } .rice .sfx { --jeu: explose; } .jimky .sfx, .mangaka .sfx { --jeu: tape; }
   @keyframes saute { 35% { translate: 0 -.8em; scale: .85 1.2; } 70% { translate: 0 0; scale: 1.25 .7; } }
   @keyframes miaule { 40% { scale: 1.1 1.7; rotate: -8deg; } }
   @keyframes balance { 25% { rotate: 28deg; } 50% { rotate: -24deg; } 75% { rotate: 14deg; } }
@@ -248,7 +248,7 @@
   .portrait .cadre { cursor: pointer; }
   .annonce { position: fixed; z-index: 72; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 24px; background: var(--jaune); color: #14131a; border: 4px solid #14131a; box-shadow: 6px 6px 0 #14131a; font-weight: 700; text-align: center; transform: translateY(200%); visibility: hidden; transition: transform .4s var(--choc), visibility .4s; }
   .annonce.la { transform: none; visibility: visible; }
-  /* Mode super : débloqué avec les 10 bruits */
+  /* Mode super : débloqué avec les 11 bruits */
   html.super .hero, html.super .contact { background: #8e1f1b; } html.super .hero::before, html.super .contact::before { background: linear-gradient(118deg, transparent 52%, #6f1512 52.1%); }
   html.super .portrait .cadre { outline-color: var(--jaune); }
 
@@ -343,7 +343,7 @@
   <a href="#rice" class="cache">Rice</a>
   <a href="#apropos" class="cache">À propos</a>
   <a href="#contact">Contact</a>
-  <div class="etat"><b class="chap" id="chapitre"></b><span id="score" title="Clique sur les bruits dans les cases">0/10 bruits</span><span class="cache">Goma <span id="heure"></span></span><button type="button" id="theme" aria-label="Changer entre le mode jour et le mode nuit">nuit</button></div>
+  <div class="etat"><b class="chap" id="chapitre"></b><span id="score" title="Clique sur les bruits dans les cases">0/11 bruits</span><span class="cache">Goma <span id="heure"></span></span><button type="button" id="theme" aria-label="Changer entre le mode jour et le mode nuit">nuit</button></div>
   <div class="progress" id="progress"></div>
 </nav>
 
@@ -378,7 +378,7 @@
     <div class="wrap">
       <h2 class="titre">Au sommaire</h2>
       <p class="chapeau">Une messagerie, une place de marché, une plateforme de lecture, des tontines, un studio d'animation, un jeu vidéo, des widgets pour Linux et mon propre assistant IA.</p>
-      <p class="chapeau"><b>Petit jeu :</b> un bruit se cache dans chaque chapitre. Clique sur les 10 pour débloquer le mode super.</p>
+      <p class="chapeau"><b>Petit jeu :</b> un bruit se cache dans chaque chapitre. Clique sur les 11 pour débloquer le mode super.</p>
       <ol class="sommaire">
         <li><a class="kitty" href="#kitty" data-vue="images/kitty-ordi.webp"><span class="n" aria-hidden="true">Ch. 1</span><b>Kitty</b><span class="genre">Messagerie</span></a></li>
         <li><a class="estory" href="#estory" data-vue="images/estory-ordi.webp"><span class="n" aria-hidden="true">Ch. 2</span><b>Estory</b><span class="genre">Lecture</span></a></li>
@@ -390,6 +390,7 @@
         <li><a class="apocalips" href="#apocalips" data-vue="images/apocalips-film.webp"><span class="n" aria-hidden="true">Ch. 8</span><b>APOCALIPS</b><span class="genre">Jeu vidéo</span></a></li>
         <li><a class="tokimy" href="#tokimy" data-vue="images/tokimy-ordi.webp"><span class="n" aria-hidden="true">Ch. 9</span><b>Tokimy</b><span class="genre">Logiciel libre · Linux</span></a></li>
         <li><a class="rice" href="#mon-bureau" data-vue="images/rice-ordi.webp"><span class="n" aria-hidden="true">Ch. 10</span><b>Mon bureau</b><span class="genre">Rice · CachyOS + Hyprland</span></a></li>
+        <li><a class="tomiko" href="#tomiko" data-vue="images/tomiko-ordi.webp"><span class="n" aria-hidden="true">Ch. 11</span><b>Tomiko</b><span class="genre">Mascotte · IA · Linux</span></a></li>
       </ol>
 
       <article class="projet kitty" id="kitty" data-n="01" data-nom="Kitty" data-cle="kitty" data-genre="Messagerie">
@@ -714,6 +715,35 @@
           <p class="note">Couleurs tirées du fond d'écran par Caelestia ; widgets, horloge et réglages écrits pour ce bureau.</p>
         </div>
       </article>
+      <article style="margin-top:110px" class="projet tomiko large" id="tomiko" data-n="11" data-nom="Tomiko" data-cle="tomiko" data-genre="Mascotte · IA · Linux">
+        <div class="case scene c12" style="--d:0s">
+          <div class="trame"></div><div class="force"></div>
+          <div class="inclinable">
+            <div class="ecran"><div class="barre" aria-hidden="true">Tomiko</div><img loading="lazy" src="images/tomiko-ordi.webp" alt="Quatre cases de manga avec des répliques de Tomiko : « Tu regardes Horimiya sans moi ?! », « Remets la musique ! », « Va chercher le chargeur, vite ! » et « Une caresse, et j'y réfléchis »" width="1440" height="810"></div>
+          </div>
+          <button type="button" class="sfx" aria-label="Attraper le bruit : COUCOU !"><i style="--i:0" aria-hidden="true">C</i><i style="--i:1" aria-hidden="true">O</i><i style="--i:2" aria-hidden="true">U</i><i style="--i:3" aria-hidden="true">C</i><i style="--i:4" aria-hidden="true">O</i><i style="--i:5" aria-hidden="true">U</i>&nbsp;<i style="--i:7" aria-hidden="true">!</i></button>
+        </div>
+        <div class="case tete gauche c6" style="--d:0s">
+          <span class="tag">11 · Mascotte · IA · Linux</span>
+          <h3 class="infos-titre">Tomiko</h3>
+          <p>La mascotte de mon bureau : une fille otaku, taquine et un peu râleuse. Elle se promène entre les widgets, grimpe s'asseoir sur l'horloge, discute avec moi et boude si je l'embête trop.</p>
+        </div>
+        <div class="case details droite c6" style="--d:0.1s"><ul class="points">
+            <li>Discute, retient ce que je lui raconte et obéit… en râlant</li>
+            <li>Reconnaît l'anime et l'épisode que je regarde, et les commente sans jamais spoiler la suite</li>
+            <li>Danse au rythme de la musique : le tempo est calculé sur le PC</li>
+            <li>A son humeur et sa fatigue : elle s'ennuie, dort, vient me voir d'un bureau à l'autre</li>
+            <li>N'écoute jamais le micro et ne regarde pas l'écran quand un navigateur est affiché</li>
+          </ul></div>
+        <div class="case fin c12" style="--d:0s">
+          <div class="chiffres">
+            <div><b data-compte="31">31</b><span>apparences, selon le fond d'écran</span></div>
+            <div><b data-compte="26">26</b><span>tempos justes sur 27 testés</span></div>
+            <div><b data-compte="0">0</b><span>spoil toléré</span></div></div>
+          <div class="puces"><span>Quickshell</span><span>QML</span><span>Python</span><span>API Gemini</span><span>Whisper</span><span>Hyprland</span></div>
+          <p class="note">Outil personnel, non distribué. Ses apparences viennent du jeu Arknights (© Hypergryph) : elles restent sur mon PC, d'où cette planche faite avec ses vraies répliques. Son comportement et son caractère sont codés pour ce bureau.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -894,7 +924,7 @@
     if (i >= 0) scrollBy({ top: hauts[i], behavior: calme ? 'auto' : 'smooth' });
   });
 
-  // ─── Jeu : attraper les 10 bruits ───
+  // ─── Jeu : attraper les 11 bruits ───
   const eclats = (x, y, n = 14) => {
     if (calme) return;
     const tons = ['#efcb45', '#cf3a32', '#e9e8e4', '#7f8bb0'];
@@ -922,7 +952,7 @@
     b.classList.add('pris');
     const n = $$('.sfx.pris').length; score.textContent = `${n}/${bruits.length} bruits`;
     if (n === 1) annonce(`Premier bruit attrapé ! Il en reste ${bruits.length - 1}, un par chapitre.`);
-    if (n === bruits.length) { if (!document.documentElement.classList.contains('super')) superMode(); annonce('Les 10 bruits ! Mode super débloqué : remonte voir la couverture.'); }
+    if (n === bruits.length) { if (!document.documentElement.classList.contains('super')) superMode(); annonce('Les 11 bruits ! Mode super débloqué : remonte voir la couverture.'); }
   }));
   // Clic sur la photo : un cri de BD au hasard
   const cris = ['POW !', 'BAM !', 'WOUSH !', 'HÉ HÉ !', 'ÇA CHATOUILLE !', 'ENCORE !']; let cri = 0;

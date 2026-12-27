@@ -7,7 +7,7 @@
   }
   html.nuit { --papier: #1a1922; --page: #0e0d13; --gris: #aeadbc; --trait: #f3f3f6; --trame: rgba(243,243,246,.13); color-scheme: dark; }
   .kitty { --accent: #7b9cf0; } .estory { --accent: #ff7f5a; } .zunga { --accent: #c4e04a; } .jimky { --accent: #4cc4fa; } .mangaka { --accent: #ff6680; }
-  .osselet { --accent: #ff9a26; } .kimy { --accent: #3fce96; } .apocalips { --accent: #f5a842; } .tokimy { --accent: #ff9478; } .rice { --accent: #ee73b0; }
+  .osselet { --accent: #ff9a26; } .kimy { --accent: #3fce96; } .apocalips { --accent: #f5a842; } .tokimy { --accent: #ff9478; } .rice { --accent: #ee73b0; } .tomiko { --accent: #b7a0f6; }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; }
@@ -176,7 +176,7 @@
 
   /* Chaque bruit bouge à sa façon quand on clique dessus */
   .sfx.joue i { animation: var(--jeu, saute) .6s var(--vif) calc(var(--i) * .05s) !important; }
-  .kitty .sfx { --jeu: miaule; } .zunga .sfx, .tokimy .sfx { --jeu: balance; } .estory .sfx { --jeu: tournepage; } .apocalips .sfx { --jeu: explose; } .rice .sfx { --jeu: explose; } .jimky .sfx, .mangaka .sfx { --jeu: tape; }
+  .kitty .sfx { --jeu: miaule; } .zunga .sfx, .tokimy .sfx, .tomiko .sfx { --jeu: balance; } .estory .sfx { --jeu: tournepage; } .apocalips .sfx { --jeu: explose; } .rice .sfx { --jeu: explose; } .jimky .sfx, .mangaka .sfx { --jeu: tape; }
   @keyframes saute { 35% { translate: 0 -.8em; scale: .85 1.2; } 70% { translate: 0 0; scale: 1.25 .7; } }
   @keyframes miaule { 40% { scale: 1.1 1.7; rotate: -8deg; } }
   @keyframes balance { 25% { rotate: 28deg; } 50% { rotate: -24deg; } 75% { rotate: 14deg; } }
@@ -190,7 +190,7 @@
   .portrait .cadre { cursor: pointer; }
   .annonce { position: fixed; z-index: 72; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 24px; background: var(--jaune); color: #14131a; border: 4px solid #14131a; box-shadow: 6px 6px 0 #14131a; font-weight: 700; text-align: center; transform: translateY(200%); visibility: hidden; transition: transform .4s var(--choc), visibility .4s; }
   .annonce.la { transform: none; visibility: visible; }
-  /* Mode super : débloqué avec les 10 bruits */
+  /* Mode super : débloqué avec les 11 bruits */
   html.super .hero, html.super .contact { background: #8e1f1b; } html.super .hero::before, html.super .contact::before { background: linear-gradient(118deg, transparent 52%, #6f1512 52.1%); }
   html.super .portrait .cadre { outline-color: var(--jaune); }
 
