@@ -177,7 +177,7 @@ sfx=f'<button type="button" class="sfx" aria-label="Attraper le bruit : {MOT}">'
 i=page.index('</article>',page.index('id="mon-bureau"'))+len('</article>\n')
 page=page[:i]+re.sub(r' (?=[:;?!»])|(?<=«) ','\u00a0',open(B+'tomiko.html').read()).replace('SFX',sfx)+page[i:]
 i=page.index('</li>',page.index('<li><a class="rice"'))+len('</li>\n')
-page=page[:i]+'        <li><a class="tomiko" href="#tomiko" data-vue="images/tomiko-ordi.webp"><span class="n" aria-hidden="true">Ch. 11</span><b>Tomiko</b><span class="genre">Mascotte · IA · Linux</span></a></li>\n'+page[i:]
+page=page[:i]+'        <li><a class="tomiko" href="#tomiko" data-vue="images/tomiko-assise.webp"><span class="n" aria-hidden="true">Ch. 11</span><b>Tomiko</b><span class="genre">Mascotte · IA · Linux</span></a></li>\n'+page[i:]
 met('Clique sur les 10 pour','Clique sur les 11 pour')
 met('0/10 bruits','0/11 bruits')
 met('Et mon bureau Linux (Hyprland), codé à la main.','Mon bureau Linux (Hyprland), codé à la main. Et Tomiko, la mascotte qui y vit.')
