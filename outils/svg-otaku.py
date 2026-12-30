@@ -38,7 +38,7 @@ ecrire('banniere.svg', 1200, 380, fond(1200, 380, 660, 980, 170, 190) + f'''
 <g class="in" style="animation-delay:.1s"><rect x="60" y="62" width="392" height="32" fill="{CLAIR}"/><text class="m" x="74" y="84" font-size="16" font-weight="600" fill="{ENCRE}">Développeur web et mobile · Goma, RDC</text></g>
 <text class="t in" style="animation-delay:.2s" x="58" y="152" font-size="38" fill="#fff">Salut, je suis</text>
 <text class="t in" style="animation-delay:.32s" x="54" y="288" font-size="136" letter-spacing="-4" fill="#fff">Iro<tspan fill="{JAUNE}">007</tspan></text>
-<text class="s in" style="animation-delay:.45s" x="60" y="338" font-size="20" font-weight="600" fill="{GRIS}">Messagerie, lecture, jeu vidéo, tontines : dix projets à découvrir.</text>
+<text class="s in" style="animation-delay:.45s" x="60" y="338" font-size="20" font-weight="600" fill="{GRIS}">Messagerie, lecture, jeu vidéo, tontines : douze projets à découvrir.</text>
 <g class="photo"><rect x="853" y="33" width="254" height="254" fill="{CLAIR}"/><rect x="856" y="36" width="248" height="248" fill="{ENCRE}"/><image href="{img('photo.webp')}" x="860" y="40" width="240" height="240"/></g>
 <g class="in" style="animation-delay:.9s"><rect x="826" y="296" width="352" height="54" fill="#fff" stroke="{ENCRE}" stroke-width="3"/>{cycle}</g>''',
 '''.photo{transform-origin:980px 160px;animation:choc .5s cubic-bezier(.2,1.5,.4,1) .5s both}@keyframes choc{from{opacity:0;transform:scale(1.25)}}
@@ -74,6 +74,7 @@ carte('kimy', 'Kimy', '07 · Place de marché', '#3fce96', 'DING DONG', ['Tout, 
 carte('apocalips', 'APOCALIPS', '08 · Jeu vidéo', '#f5a842', 'BOUM !', ['An 2087. Le dernier soldat.', 'Plateforme et tir en 2D : 6 niveaux,', 'des cinématiques, 4 difficultés. Gratuit,', 'en français, jouable sans internet.'], ['Godot 4', 'GDScript', 'Android', 'WebAssembly'], ecran='apocalips-film.webp')
 carte('tokimy', 'Tokimy', '09 · Logiciel libre · Linux', '#ff9478', 'TIC TAC', ['L’heure passe derrière le décor.', 'Horloges et widgets pour Hyprland, réglés', 'à la souris, aux couleurs du fond d’écran.', 'Projet communautaire avec atheon006.'], ['Quickshell', 'QML', 'Python', 'GPL-3.0'], tel=False)
 carte('rice', 'Mon bureau', '10 · Rice Linux · Hyprland', '#ee73b0', 'TADAM !', ['Mon bureau, codé à la main.', 'Widgets QML : météo, tâches, paroles,', "agenda, système, GitHub. Couleurs du fond", "d'écran, texte lisible sur 151 fonds."], ['Hyprland', 'Quickshell', 'QML', 'Lua', 'Python'], tel=False)
+carte('hibiki', 'Hibiki', '12 · Musique · Linux', '#74d2cf', 'DOUM TAC !', ['Ta musique, même sans internet.', 'Paroles synchronisées, vinyle qui tourne,', 'couleurs tirées du fond, compteur', 'd’écoutes. Style disque japonais et manga.'], ['Python', 'PyQt6', 'QML', 'SQLite', 'GPL-3.0'], tel=False)
 
 # Bande des technologies
 techs = ['React', 'TypeScript', 'Flutter', 'Supabase', 'PostgreSQL', 'PostGIS', 'Vite', 'MapLibre', 'LiveKit', 'Web Push', 'Capacitor', 'Vercel', 'Android', 'Hyprland']
@@ -87,7 +88,7 @@ for f, n, mot, sous in [('apropos', '01', 'À propos', 'qui je suis, ce que je c
 
 # Terminal
 lignes = [('cmd', 'whoami'), ('out', 'Iro007. Développeur web et mobile, basé à Goma (RDC).'), ('cmd', 'cat mission.txt'), ('out', 'Des applis qui tiennent le terrain : réseau qui coupe,'), ('out', 'téléphones modestes, paiement par mobile money.'),
-          ('cmd', 'ls projets/'), ('dir', 'Kitty/  Estory/  Zunga/  Jimky/  Mangaka/'), ('dir', 'Osselet/  Kimy/  Apocalips/  Tokimy/  Rice/'), ('cmd', 'cat setup.txt'), ('out', 'CachyOS · Hyprland · widgets QML maison (Quickshell)'),
+          ('cmd', 'ls projets/'), ('dir', 'Kitty/  Estory/  Zunga/  Jimky/  Mangaka/'), ('dir', 'Osselet/  Kimy/  Apocalips/  Tokimy/  Rice/  Hibiki/'), ('cmd', 'cat setup.txt'), ('out', 'CachyOS · Hyprland · widgets QML maison (Quickshell)'),
           ('cmd', 'cat stack.txt'), ('out', 'Flutter · React · TypeScript · Supabase · PostgreSQL · LiveKit'), ('cmd', 'echo $STATUT'), ('ok', "Ouvert aux collaborations. Toujours en train d'apprendre.")]
 y, t, c = 88, .4, ''
 inv = f'<tspan fill="{JAUNE}">~ ❯ </tspan>'
