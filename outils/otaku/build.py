@@ -178,10 +178,20 @@ i=page.index('</article>',page.index('id="mon-bureau"'))+len('</article>\n')
 page=page[:i]+re.sub(r' (?=[:;?!»])|(?<=«) ','\u00a0',open(B+'tomiko.html').read()).replace('SFX',sfx)+page[i:]
 i=page.index('</li>',page.index('<li><a class="rice"'))+len('</li>\n')
 page=page[:i]+'        <li><a class="tomiko" href="#tomiko" data-vue="images/tomiko-assise.webp"><span class="n" aria-hidden="true">Ch. 11</span><b>Tomiko</b><span class="genre">Mascotte · IA · Linux</span></a></li>\n'+page[i:]
-met('Clique sur les 10 pour','Clique sur les 11 pour')
-met('0/10 bruits','0/11 bruits')
+met('Clique sur les 10 pour','Clique sur les 12 pour')
+met('0/10 bruits','0/12 bruits')
 met('Et mon bureau Linux (Hyprland), codé à la main.','Mon bureau Linux (Hyprland), codé à la main. Et Tomiko, la mascotte qui y vit.')
 met('et mon bureau Linux codé à la main.">','mon bureau Linux codé à la main, et Tomiko, sa mascotte.">')
+# Hibiki (ch. 12), après Tomiko
+MOT='DOUM TAC !'
+sfx=f'<button type="button" class="sfx" aria-label="Attraper le bruit : {MOT}">'+''.join('&nbsp;' if l==' ' else f'<i style="--i:{i}" aria-hidden="true">{l}</i>' for i,l in enumerate(MOT))+'</button>'
+i=page.index('</article>',page.index('id="tomiko"'))+len('</article>\n')
+page=page[:i]+re.sub(r' (?=[:;?!»])|(?<=«) ','\u00a0',open(B+'hibiki.html').read()).replace('SFX',sfx)+page[i:]
+i=page.index('</li>',page.index('<li><a class="tomiko"'))+len('</li>\n')
+page=page[:i]+'        <li><a class="hibiki" href="#hibiki" data-vue="images/hibiki-ordi.webp"><span class="n" aria-hidden="true">Ch. 12</span><b>Hibiki</b><span class="genre">Musique · Linux</span></a></li>\n'+page[i:]
+met("des widgets pour Linux et mon propre assistant IA.</p>","des widgets et un lecteur de musique pour Linux, et mon propre assistant IA.</p>")
+i=page.index('    { "@type": "SoftwareApplication", "name": "Jimky"')
+page=page[:i]+'    { "@type": "SoftwareApplication", "name": "Hibiki", "url": "https://github.com/iro007dev/hibiki", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "description": "Lecteur de musique hors ligne pour Linux, avec paroles synchronisées et un style de disque japonais et de manga. Logiciel libre.", "author": { "@type": "Person", "name": "Iro007" } },\n'+page[i:]
 open(D+'index.html','w').write(page)
 # contrôle : aucun mot des projets perdu
 txt=lambda s:set(re.findall(r'\w+',html.unescape(re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',s,flags=re.S))))
