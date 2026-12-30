@@ -45,7 +45,7 @@ ecrire('banniere.svg', 1200, 380, fond(1200, 380, 660, 980, 170, 190) + f'''
 .mot{opacity:0;animation:mot 12s infinite}@keyframes mot{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.mot:first-of-type{opacity:1}}''')
 
 # Cartes : une planche par projet
-def carte(fichier, nom, tag, accent, bruit, lignes, puces, tel=True, ecran=None):
+def carte(fichier, nom, tag, accent, bruit, lignes, puces, tel=True, ecran=None, cadrage='xMidYMin slice'):
     txt = ''.join(f'<text class="s" x="48" y="{246 + 31 * i}" font-size="20" font-weight="{700 if i == 0 else 400}" fill="{"#fff" if i == 0 else GRIS}">{e(l)}</text>' for i, l in enumerate(lignes))
     taille = 60 if len(nom) < 11 else 46
     ew = 500 if tel else 560; eh = round(ew * .625); ex = 612; ey = 62 + (330 - eh) // 2
@@ -57,7 +57,7 @@ def carte(fichier, nom, tag, accent, bruit, lignes, puces, tel=True, ecran=None)
 <g class="in"><rect x="48" y="66" width="{len(tag) * 9.7 + 24:.0f}" height="30" fill="{accent}"/><text class="m" x="60" y="87" font-size="16" font-weight="600" fill="{ENCRE}">{e(tag)}</text>
 <text class="t" x="45" y="178" font-size="{taille}" letter-spacing="-1" fill="#fff">{e(nom)}</text>{txt}
 <text class="m" x="48" y="408" font-size="15" font-weight="600" fill="{CLAIR}">{e('   '.join(puces)).replace('   ', '&#160;&#160;&#160;')}</text></g>
-<g class="ec"><rect x="{ex + 9}" y="{ey + 9}" width="{ew}" height="{eh + 24}" fill="{ENCRE}" opacity=".85"/><rect x="{ex}" y="{ey}" width="{ew}" height="{eh + 24}" fill="{ENCRE}"/><image href="{img(ecran or fichier + '-ordi.webp')}" x="{ex + 4}" y="{ey + 20}" width="{ew - 8}" height="{eh}" preserveAspectRatio="xMidYMin slice"/></g>{t}
+<g class="ec"><rect x="{ex + 9}" y="{ey + 9}" width="{ew}" height="{eh + 24}" fill="{ENCRE}" opacity=".85"/><rect x="{ex}" y="{ey}" width="{ew}" height="{eh + 24}" fill="{ENCRE}"/><image href="{img(ecran or fichier + '-ordi.webp')}" x="{ex + 4}" y="{ey + 20}" width="{ew - 8}" height="{eh}" preserveAspectRatio="{cadrage}"/></g>{t}
 <g class="br"><text class="t" x="1172" y="66" text-anchor="end" font-size="50" fill="#fff" stroke="{ENCRE}" stroke-width="9" stroke-linejoin="round" paint-order="stroke" transform="rotate(-3 1172 66)">{b}</text></g>''',
     '''.ec{transform-origin:860px 240px;animation:ec .55s cubic-bezier(.16,1,.3,1) .2s both}@keyframes ec{from{opacity:0;transform:scale(1.2) rotate(-3deg)}}
 .tel{animation:tel .6s cubic-bezier(.2,1.5,.4,1) .5s both}@keyframes tel{from{opacity:0;transform:translateY(80px)}}
@@ -74,6 +74,7 @@ carte('kimy', 'Kimy', '07 · Place de marché', '#3fce96', 'DING DONG', ['Tout, 
 carte('apocalips', 'APOCALIPS', '08 · Jeu vidéo', '#f5a842', 'BOUM !', ['An 2087. Le dernier soldat.', 'Plateforme et tir en 2D : 6 niveaux,', 'des cinématiques, 4 difficultés. Gratuit,', 'en français, jouable sans internet.'], ['Godot 4', 'GDScript', 'Android', 'WebAssembly'], ecran='apocalips-film.webp')
 carte('tokimy', 'Tokimy', '09 · Logiciel libre · Linux', '#ff9478', 'TIC TAC', ['L’heure passe derrière le décor.', 'Horloges et widgets pour Hyprland, réglés', 'à la souris, aux couleurs du fond d’écran.', 'Projet communautaire avec atheon006.'], ['Quickshell', 'QML', 'Python', 'GPL-3.0'], tel=False)
 carte('rice', 'Mon bureau', '10 · Rice Linux · Hyprland', '#ee73b0', 'TADAM !', ['Mon bureau, codé à la main.', 'Widgets QML : météo, tâches, paroles,', "agenda, système, GitHub. Couleurs du fond", "d'écran, texte lisible sur 151 fonds."], ['Hyprland', 'Quickshell', 'QML', 'Lua', 'Python'], tel=False)
+carte('tomiko', 'Tomiko', '11 · Mascotte · IA · Linux', '#b7a0f6', 'COUCOU !', ['La mascotte qui vit sur mon bureau.', 'Otaku, taquine, un peu râleuse. Elle', 'grimpe sur l’horloge, discute, danse', 'en rythme et commente mes animes.'], ['Quickshell', 'QML', 'Python', 'API Gemini', 'Whisper'], tel=False, ecran='tomiko-assise.webp', cadrage='xMidYMid meet')
 carte('hibiki', 'Hibiki', '12 · Musique · Linux', '#74d2cf', 'DOUM TAC !', ['Ta musique, même sans internet.', 'Paroles synchronisées, vinyle qui tourne,', 'couleurs tirées du fond, compteur', 'd’écoutes. Style disque japonais et manga.'], ['Python', 'PyQt6', 'QML', 'SQLite', 'GPL-3.0'], tel=False)
 
 # Bande des technologies
@@ -88,7 +89,7 @@ for f, n, mot, sous in [('apropos', '01', 'À propos', 'qui je suis, ce que je c
 
 # Terminal
 lignes = [('cmd', 'whoami'), ('out', 'Iro007. Développeur web et mobile, basé à Goma (RDC).'), ('cmd', 'cat mission.txt'), ('out', 'Des applis qui tiennent le terrain : réseau qui coupe,'), ('out', 'téléphones modestes, paiement par mobile money.'),
-          ('cmd', 'ls projets/'), ('dir', 'Kitty/  Estory/  Zunga/  Jimky/  Mangaka/'), ('dir', 'Osselet/  Kimy/  Apocalips/  Tokimy/  Rice/  Hibiki/'), ('cmd', 'cat setup.txt'), ('out', 'CachyOS · Hyprland · widgets QML maison (Quickshell)'),
+          ('cmd', 'ls projets/'), ('dir', 'Kitty/  Estory/  Zunga/  Jimky/  Mangaka/'), ('dir', 'Osselet/  Kimy/  Apocalips/  Tokimy/  Rice/  Tomiko/  Hibiki/'), ('cmd', 'cat setup.txt'), ('out', 'CachyOS · Hyprland · widgets QML maison (Quickshell)'),
           ('cmd', 'cat stack.txt'), ('out', 'Flutter · React · TypeScript · Supabase · PostgreSQL · LiveKit'), ('cmd', 'echo $STATUT'), ('ok', "Ouvert aux collaborations. Toujours en train d'apprendre.")]
 y, t, c = 88, .4, ''
 inv = f'<tspan fill="{JAUNE}">~ ❯ </tspan>'
