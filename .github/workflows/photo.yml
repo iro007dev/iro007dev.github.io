@@ -1,0 +1,32 @@
+name: Photo de profil
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: photo
+
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow || pip install --quiet --break-system-packages pillow
+      - run: python3 outils/photo_auto.py
+      - name: Publier si la photo a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Photo de profil mise à jour automatiquement"
+          git push
+          # Un push fait par une action ne relance pas GitHub Pages : on le demande.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

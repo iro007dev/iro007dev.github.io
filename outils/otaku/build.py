@@ -71,7 +71,7 @@ infos={c:(g(r'id="([^"]+)"',out[c]),g(r'data-nom="([^"]+)"',out[c]),re.search(r'
 vitrine='<div class="vitrine">'+''.join(f'<a class="{c}" style="--i:{i}" href="#{infos[c][0]}"><span class="vue"><img src="{infos[c][2]}" alt=""><b>{infos[c][1]}</b></span></a>' for i,c in enumerate(['apocalips','estory','osselet','kitty']))+'</div>'
 body=f'''<body>
 <nav aria-label="Navigation">
-  <a class="logo" href="#haut"><img src="images/photo.webp" alt="" width="28" height="28">Iro007</a>
+  <a class="logo" href="#haut"><img src="https://avatars.githubusercontent.com/u/320657140?s=400" onerror="this.onerror=null;this.src='images/photo.webp'" alt="" width="28" height="28">Iro007</a>
   <a href="#projets">Projets</a>
   <a href="#rice" class="cache">Rice</a>
   <a href="#apropos" class="cache">À propos</a>
@@ -90,7 +90,7 @@ body=f'''<body>
       {hact}
     </div>
     <div class="portrait">
-      <div class="cadre"><img src="images/photo.webp" alt="Photo de profil d'Iro007" width="400" height="400"></div>
+      <div class="cadre"><img src="https://avatars.githubusercontent.com/u/320657140?s=400" onerror="this.onerror=null;this.src='images/photo.webp'" alt="Photo de profil d'Iro007" width="400" height="400"></div>
       <div class="bulle"><span>Je construis <span id="tape"></span><span class="curseur"></span></span></div>
     </div>
   </div>
